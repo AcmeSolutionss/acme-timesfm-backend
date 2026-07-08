@@ -187,6 +187,8 @@ async def predict_market_regime(request: PredictionRequest):
 
 if __name__ == "__main__":
     import uvicorn
-    # Render asigna el puerto dinámicamente, si no existe usa el 8000 (para cuando pruebes local)
+    import os
+    
+    # Obtiene el puerto asignado por Render (o usa 8000 localmente)
     port = int(os.environ.get("PORT", 8000))
     uvicorn.run(app, host="0.0.0.0", port=port)
